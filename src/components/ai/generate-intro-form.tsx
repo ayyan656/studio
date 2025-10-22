@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -50,7 +51,7 @@ function SubmitButton() {
 }
 
 export default function GenerateIntroForm() {
-  const [state, formAction] = useFormState(aiAction, undefined);
+  const [state, formAction] = useActionState(aiAction, undefined);
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
